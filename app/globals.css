@@ -25,6 +25,11 @@
     scroll-behavior: smooth;
   }
 
+  html[lang="en"] [data-lang="zh"],
+  html:not([lang="en"]) [data-lang="en"] {
+    display: none;
+  }
+
   body {
     background:
       linear-gradient(rgba(11, 11, 20, 0.035) 1px, transparent 1px),

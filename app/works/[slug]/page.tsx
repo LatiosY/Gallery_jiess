@@ -1,30 +1,24 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getWorkBySlug, works } from "@/lib/works";
+import { getWorks } from "@/lib/works";
 import { T } from "@/components/I18nProvider";
 
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
-  return works.map((w) => ({ slug: w.slug }));
+  return getWorks().map(({ slug }) => ({ slug }));
 }
 
 type Props = {
   params: { slug: string };
 };
 
-export function generateMetadata({ params }: Props) {
-  const work = getWorkBySlug(params.slug);
-  return {
-    title: work ? `${work.title} — Jiess` : "Work — Jiess",
-  };
-}
-
 export default function WorkPage({ params }: Props) {
-  const work = getWorkBySlug(params.slug);
+  const works = getWorks();
+  const currentIndex = works.findIndex((w) => w.slug === params.slug);
+  const work = works[currentIndex];
   if (!work) return notFound();
 
-  const currentIndex = works.findIndex((w) => w.slug === work.slug);
   const prev = works[currentIndex - 1];
   const next = works[currentIndex + 1];
 
@@ -41,38 +35,13 @@ export default function WorkPage({ params }: Props) {
         </span>
       </Link>
 
-      {/* Header */}
-      <div
-        className="brutal-panel mb-10 p-6 sm:p-8"
-      >
-        <p
-          className="brass-label font-ui mb-5 text-xs"
-        >
-          {work.year} · {work.medium}
-        </p>
-        <h1
-          className="font-display text-5xl font-black uppercase leading-none sm:text-7xl"
-          style={{ color: "var(--color-text)" }}
-        >
-          {work.title}
-        </h1>
-        {work.description && (
-          <p
-            className="mt-6 max-w-xl border-l-[6px] py-1 pl-5 text-base font-black leading-7"
-            style={{ borderColor: "var(--color-accent)", color: "var(--color-muted)" }}
-          >
-            {work.description}
-          </p>
-        )}
-      </div>
-
       {/* Image */}
       <div
         className="brutal-frame relative overflow-hidden"
       >
         <img
           src={work.cover}
-          alt={work.title}
+          alt={`Jiess #${currentIndex + 1}`}
           className="w-full object-contain"
           style={{ maxHeight: "80vh" }}
         />
@@ -90,9 +59,6 @@ export default function WorkPage({ params }: Props) {
             <span className="font-ui text-xs">
               ← <T zh="上一张" en="Previous" />
             </span>
-            <span className="font-display text-2xl font-black uppercase leading-none">
-              {prev.title}
-            </span>
           </Link>
         ) : (
           <div className="hidden sm:block" />
@@ -105,9 +71,6 @@ export default function WorkPage({ params }: Props) {
           >
             <span className="font-ui text-xs">
               <T zh="下一张" en="Next" /> →
-            </span>
-            <span className="font-display text-2xl font-black uppercase leading-none">
-              {next.title}
             </span>
           </Link>
         ) : (

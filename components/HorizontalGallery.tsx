@@ -212,30 +212,10 @@ export default function HorizontalGallery({ works }: { works: Work[] }) {
                 >
                   <img
                     src={work.cover}
-                    alt={work.title}
+                    alt={`Jiess #${idx + 1}`}
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover"
                   />
-                  <div
-                    className="absolute inset-0 z-10 flex items-start justify-between p-4"
-                    style={{ color: "var(--color-text)" }}
-                  >
-                    <span className="font-ui brutal-tag px-3 py-2 text-xs">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="brutal-panel-sm mt-5 p-4">
-                  <p
-                    className="font-display text-2xl font-black uppercase leading-none"
-                    style={{ color: "var(--color-text)" }}
-                  >
-                    {work.title}
-                  </p>
-                  <p className="font-ui mt-2 text-[0.68rem] uppercase" style={{ color: "var(--color-muted)" }}>
-                    {work.year} · {work.medium}
-                  </p>
                 </div>
               </Link>
             </li>
@@ -302,27 +282,10 @@ export default function HorizontalGallery({ works }: { works: Work[] }) {
                   >
                     <img
                       src={work.cover}
-                      alt={work.title}
+                      alt={`Jiess #${idx + 1}`}
                       loading="lazy"
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
-                    <div className="absolute inset-0 z-10 flex items-start justify-between p-5">
-                      <span className="font-ui brutal-tag px-3 py-2 text-xs">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="brutal-panel-sm mt-6 p-5 transition-colors group-hover:bg-[var(--color-brass)]">
-                    <p
-                      className="font-display text-3xl font-black uppercase leading-none"
-                      style={{ color: "var(--color-text)" }}
-                    >
-                      {work.title}
-                    </p>
-                    <p className="font-ui mt-2 text-xs uppercase" style={{ color: "var(--color-muted)" }}>
-                      {work.year} · {work.medium}
-                    </p>
                   </div>
                 </Link>
               </li>

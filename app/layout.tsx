@@ -3,7 +3,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import BrutalCursor from "@/components/BrutalCursor";
-import { I18nProvider } from "@/components/I18nProvider";
+import { LanguageInit } from "@/components/I18nProvider";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gallery-jiess.vercel.app";
 
@@ -41,14 +41,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="zh-CN" suppressHydrationWarning>
+      <head>
+        <LanguageInit />
+      </head>
       <body className="flex min-h-screen flex-col" style={{ backgroundColor: "var(--color-bg)" }}>
-        <I18nProvider>
-          <Nav />
-          <main className="flex-1 pt-[57px]">{children}</main>
-          <Footer />
-          <BrutalCursor />
-        </I18nProvider>
+        <Nav />
+        <main className="flex-1 pt-[57px]">{children}</main>
+        <Footer />
+        <BrutalCursor />
       </body>
     </html>
   );

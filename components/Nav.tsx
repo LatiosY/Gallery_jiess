@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { T, useI18n } from "@/components/I18nProvider";
+import { T, toggleLang } from "@/components/I18nProvider";
 
 export default function Nav() {
-  const { lang, toggleLang } = useI18n();
   const pathname = usePathname();
 
   const cleanupGalleryScroll = (href: string) => {
@@ -56,9 +55,10 @@ export default function Nav() {
             type="button"
             onClick={toggleLang}
             className="font-ui brutal-button px-3 py-2 text-[0.68rem] leading-none"
-            aria-label={lang === "zh" ? "Switch to English" : "切换到中文"}
           >
-            {lang === "zh" ? "EN" : <span className="font-display">中文</span>}
+            <span aria-hidden="true" data-lang="zh">EN</span>
+            <span aria-hidden="true" data-lang="en" className="font-display">中文</span>
+            <span className="sr-only"><T zh="切换到英文" en="Switch to Chinese" /></span>
           </button>
         </nav>
       </div>
